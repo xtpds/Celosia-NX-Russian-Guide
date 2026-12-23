@@ -6,27 +6,27 @@ This is an unofficial community guide for using the Russian text translation wit
 
 All names and trademarks belong to their respective owners.
 
-## What this repository contains
+## Repository contents
 
 This repository contains documentation, installation instructions, checksums, and technical test notes.
 
-It does not contain the game ISO, `NICO.DAT`, `LANG.PAK`, extracted game assets, translated scripts, or binary patches. Please do not upload those files here.
+It does not contain the game ISO, `NICO.DAT`, `LANG.PAK`, extracted game assets, translated scripts, or binary patches. Such files should not be uploaded here.
 
-## Finding the Russian release
+## Identifying the Russian release
 
-The guide identifies the tested input as NoRG `RUS-02706-B/C`, commonly labelled `Shadow of the Colossus [RUS NTSC]`. The release name and checksum are provided so readers can identify and verify the same input. This repository does not host or mirror the release.
+The tested input is identified as NoRG `RUS-02706-B/C`, commonly labelled `Shadow of the Colossus [RUS NTSC]`. The release name and checksum are included to help identify and verify the same input. This repository does not host or mirror the release.
 
-The Russian translation and any associated files remain the work of their respective creators. A release name or checksum is not permission to redistribute those files.
+The Russian translation and associated files remain the work of their respective creators. A release name or checksum does not grant permission to redistribute those files.
 
 ## Use and responsibility
 
-Use game and translation files in accordance with the laws and terms applicable to you. This guide does not grant rights to copyrighted material or provide legal advice.
+Game and translation files should be obtained and used in accordance with the laws and terms applicable to each user. This guide does not grant rights to copyrighted material or provide legal advice.
 
-Back up your original Celosia NX assets before replacing anything. You are responsible for the files you use and the changes you make to your console.
+Backing up the original Celosia NX assets before replacement is strongly recommended. Changes to game files and consoles are made at the user's own responsibility.
 
 ## Compatibility
 
-The documented replacement method operates on the game asset used by Celosia NX and should work the same way across Switch models that support the port. The hands-on test was performed on a Nintendo Switch V2 (Mariko) with UltraNX.
+The documented replacement method operates on the game asset used by Celosia NX and does not rely on a Mariko-specific feature. It is expected to work across Switch models that support the port. The documented hands-on test was performed on Nintendo Switch V2 (Mariko) with UltraNX.
 
 ## License
 
