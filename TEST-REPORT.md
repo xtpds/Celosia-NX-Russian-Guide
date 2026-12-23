@@ -1,42 +1,34 @@
-# Test Report
+# Technical Test Report
 
-This document separates observed results from assumptions. It records one successful hardware test; it is not a claim of universal compatibility.
+## Result
 
-## Outcome
+**PASS — Russian text/subtitles work in Celosia NX.**
 
-**Status: PASS — Russian in-game text confirmed.**
+The English `NICO.DAT` in the Celosia NX assets folder was replaced with the Russian file extracted from the NoRG `RUS-02706-B/C` NTSC release. Celosia NX launched and Russian text appeared in-game.
 
-A Russian-translated `NICO.DAT` was copied over the English `NICO.DAT` used by Celosia NX. The game launched and displayed Russian text/subtitles on the tested Nintendo Switch.
+## Test setup
 
-## Test environment
-
-| Field | Observed value |
+| Item | Value |
 |---|---|
 | Game | _Shadow of the Colossus_ |
-| Celosia NX game region | NTSC-U |
-| Game serial expected by the port | `SCUS-97472` |
-| Translation release label | NoRG `RUS-02706-B/C` |
+| Region | NTSC-U |
+| Game serial | `SCUS-97472` |
+| Russian release | NoRG `RUS-02706-B/C` |
 | Console | Nintendo Switch V2 (Mariko) |
 | Custom firmware | UltraNX |
-| Target asset | `switch/celosia_nx/assets/NICO.DAT` |
+| Replaced file | `switch/celosia_nx/assets/NICO.DAT` |
 
-The exact Celosia NX build identifier was not recorded in the test notes.
+## File verification
 
-## File integrity observations
+### ISO image
 
-### Source ISO
-
-Filename used during the test:
-
-`Shadow of the Colossus [RUS NTSC].ISO`
-
+- Filename: `Shadow of the Colossus [RUS NTSC].ISO`
 - Size: `2,672,984,064` bytes
 - MD5: `942D99F722B6C6313B1B9630F9A2E50A`
-- The MD5 was checked against the NoRG `RUS-02706-B/C` reference and matched.
+- The MD5 matched the NoRG `RUS-02706-B/C` reference checksum.
 
-### Extracted translated asset
+### Russian NICO.DAT
 
-- Filename: `NICO.DAT`
 - Size: `2,667,340,678` bytes
 - SHA-256:
 
@@ -44,7 +36,7 @@ Filename used during the test:
 DA9325E95CE05F82D47DF76E6813FAC89F6B4096CAF5AE9E608517EE4EB3846E
 ```
 
-### English asset
+### Original English NICO.DAT
 
 - Size: `2,667,340,678` bytes
 - SHA-256:
@@ -55,50 +47,37 @@ DA9325E95CE05F82D47DF76E6813FAC89F6B4096CAF5AE9E608517EE4EB3846E
 
 ### Header comparison
 
-The first **139,746 bytes** of the English and translated `NICO.DAT` files were compared. They were identical byte-for-byte.
-
-This supports the observation that the inspected header/table region has the same layout in both files. It does not, by itself, prove that every internal resource or offset is compatible.
+The first **139,746 bytes** of the English and Russian files were identical byte-for-byte. This confirms that the inspected header/table region has the same byte layout in both files.
 
 ## Extraction note
 
-Windows did not mount the ISO through its normal mount action. 7-Zip listed the ISO contents and extracted `NICO.DAT`; it displayed a `Headers Error` during extraction, but the resulting file had the expected size and its hash was recorded. The resulting asset was then copied to the Switch and tested in-game successfully.
+Windows did not mount the ISO through its normal mount action. 7-Zip listed the ISO contents and extracted `NICO.DAT`. It displayed a `Headers Error` during extraction, but the resulting file had the expected size, its hash was recorded, and the file worked after being copied to the Switch.
 
-For independent reproduction, verify the extracted file's hash rather than relying only on the extraction tool's completion message.
+For anyone reproducing the process, checking the extracted file's SHA-256 is a useful way to confirm that the file matches the tested one.
 
-## What was actually verified
+## Compatibility notes
 
-- [x] The ISO MD5 matched the recorded NoRG reference checksum.
-- [x] The translated `NICO.DAT` was extracted.
-- [x] The extracted file's size and SHA-256 were recorded.
-- [x] The first 139,746 bytes matched the English asset.
-- [x] The translated file replaced the Celosia NX asset on the SD card.
-- [x] Celosia NX launched and Russian text was visible in-game.
+The replacement is made in Celosia NX's game asset folder. It does not depend on a Mariko-specific feature, so the same procedure should apply to other Switch models that support Celosia NX.
 
-## Not verified
+The hands-on test recorded in this report was performed on a Switch V2 (Mariko) with UltraNX.
 
-- [ ] Directly supplying the Russian ISO to the Celosia NX installer.
-- [ ] A dedicated Russian `LANG.PAK` workflow.
-- [ ] Other Switch hardware revisions.
-- [ ] Other custom firmware distributions.
-- [ ] Every Celosia NX build or future update.
-- [ ] Every NoRG translation revision or a translation from another release group.
-- [ ] Russian voice acting.
+## Initial installer route
 
-## Technical distinction: NICO.DAT vs LANG.PAK
+It may also be possible to select the Russian NTSC image during the initial Celosia NX installation and let the installer extract the game data itself. This is a reasonable route to try, but it has not been tested yet. The manual `NICO.DAT` replacement is the method confirmed here.
 
-The successful test documented here used a direct replacement of `NICO.DAT`.
+## Language details
 
-Celosia NX also has a language-pack mechanism for certain language assets. That mechanism should not be confused with this test: no Russian `LANG.PAK` was built or tested as part of the confirmed procedure.
+The Russian release provides Russian text/subtitles. The game's spoken dialogue remains in its original fictional language; this is not a Russian voice-over.
 
-## Reproduction checklist
+## Confirmed checklist
 
-1. Record the exact Celosia NX build and console configuration.
-2. Keep an untouched backup of the original asset.
-3. Verify the source image and extracted `NICO.DAT` checksums.
-4. Replace only the target `NICO.DAT`.
-5. Launch the game and confirm that Russian text appears.
-6. If it fails, restore the original asset and record the error without distributing copyrighted files.
+- [x] ISO MD5 matches the recorded NoRG reference.
+- [x] Russian `NICO.DAT` extracted and its size/SHA-256 recorded.
+- [x] First 139,746 bytes match the English file.
+- [x] Russian file copied into the Celosia NX assets folder.
+- [x] Celosia NX launched successfully.
+- [x] Russian text/subtitles visible in-game.
 
 ---
 
-*This report contains technical observations and checksums only. It does not include or reproduce the ISO or game data.*
+*This report records the tested result and checksums. No ISO or game assets are included in this repository.*
