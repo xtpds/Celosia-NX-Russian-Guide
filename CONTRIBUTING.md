@@ -1,31 +1,29 @@
 # Contributing
 
-Thanks for helping improve this guide.
+Contributions that improve the clarity, accuracy, and usefulness of this guide are welcome.
 
-## Good contributions
+## Useful contributions
 
-Useful contributions include:
+- Clearer installation steps.
+- Spelling, formatting, and translation corrections.
+- Additional test results with the relevant setup identified.
+- Troubleshooting notes based on reproducible observations.
+- Corrections to checksums or technical details, supported by evidence.
 
-- clearer installation steps;
-- spelling, formatting, and translation corrections;
-- additional test results from a clearly identified setup;
-- troubleshooting notes based on reproducible observations;
-- corrections to checksums or technical details, supported by evidence.
-
-## Before opening an issue
+## Issue reports
 
 Please include:
 
 1. Console model/revision.
 2. Custom firmware and version.
 3. Celosia NX version/build, if known.
-4. The exact step that failed.
-5. The error message or a description of the observed behaviour.
-6. Whether restoring the original `NICO.DAT` makes the game launch again.
+4. The exact step where the issue occurred.
+5. The error message or observed behaviour.
+6. Whether restoring the original `NICO.DAT` allows the game to launch again.
 
-Do not include personal information.
+Avoid including personal information.
 
-## Do not contribute copyrighted game data
+## Copyrighted game data
 
 Do not upload or commit:
 
@@ -34,14 +32,14 @@ Do not upload or commit:
 - translated scripts, dialogue, subtitles, or resource dumps;
 - binary patches or delta files containing protected game content.
 
-A checksum, a concise technical description, or a screenshot that does not expose protected game assets may be appropriate.
+Checksums, concise technical descriptions, and screenshots that do not expose protected game assets may be suitable contributions.
 
-## Keep claims precise
+## Accuracy of technical claims
 
-Please distinguish between:
+Use these distinctions when documenting results:
 
 - **Confirmed:** reproduced and observed on the stated setup.
 - **Reported:** described by another user but not independently reproduced.
 - **Untested:** plausible, but not verified.
 
-A result from one Switch model or software build should not be presented as universal compatibility.
+Avoid presenting a single test result as a universal guarantee when relevant differences between software builds or configurations may exist.
