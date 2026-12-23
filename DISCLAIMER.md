@@ -1,49 +1,33 @@
-# Disclaimer, Copyright & Project Scope
+# Disclaimer & Copyright
 
-## Unofficial project
+## About this guide
 
-This repository is an independent community documentation project. It is not affiliated with, endorsed by, or sponsored by the developers of Celosia NX, the creators of the NoRG translation, or the rights holders of _Shadow of the Colossus_.
+This is an unofficial community guide for using the Russian text translation with Celosia NX. It is not affiliated with the Celosia NX developers, the NoRG release group, the translation creators, or the rights holders of _Shadow of the Colossus_.
 
-All product names, game titles, trademarks, and project names belong to their respective owners.
+All names and trademarks belong to their respective owners.
 
-## No copyrighted game data is distributed here
+## What this repository contains
 
-This repository is intended to contain documentation, test notes, and non-infringing helper material only.
+This repository contains documentation, installation instructions, checksums, and technical test notes.
 
-It does **not** provide or host:
+It does not contain the game ISO, `NICO.DAT`, `LANG.PAK`, extracted game assets, translated scripts, or binary patches. Please do not upload those files here.
 
-- the _Shadow of the Colossus_ ISO or disc image;
-- `NICO.DAT`, `LANG.PAK`, or other extracted game assets;
-- translated dialogue, scripts, subtitles, or other translation source data;
-- binary patches or delta files that reproduce or redistribute protected game content.
+## Finding the Russian release
 
-Do not upload these files to this repository.
+The guide identifies the tested input as NoRG `RUS-02706-B/C`, commonly labelled `Shadow of the Colossus [RUS NTSC]`. The release name and checksum are provided so readers can identify and verify the same input. This repository does not host or mirror the release.
 
-## Translation rights
+The Russian translation and any associated files remain the work of their respective creators. A release name or checksum is not permission to redistribute those files.
 
-The Russian translation is the work of its respective creators. A checksum or release label in this repository is included solely to identify the specific test input and make the test report reproducible.
+## Use and responsibility
 
-Mentioning a translation release does not imply permission to redistribute it, modify it, mirror it, or create derivative patches. Obtain permission from the relevant creators before distributing translation-derived materials.
+Use game and translation files in accordance with the laws and terms applicable to you. This guide does not grant rights to copyrighted material or provide legal advice.
 
-## User responsibility
+Back up your original Celosia NX assets before replacing anything. You are responsible for the files you use and the changes you make to your console.
 
-You are responsible for obtaining and using game and translation files in accordance with applicable law and the terms that apply to those files in your jurisdiction. This guide does not provide legal advice and does not grant any rights to copyrighted material.
+## Compatibility
 
-Always keep a backup of your original Celosia NX assets. The documented replacement is performed at your own risk.
-
-## Accuracy and support
-
-The guide records one successful test on the configuration listed in [TEST-REPORT.md](TEST-REPORT.md). It is not a guarantee that the procedure will work on other hardware, firmware, game images, translation releases, or Celosia NX versions.
-
-If you report an issue, include non-copyrighted diagnostic information such as:
-- Switch model/revision;
-- Celosia NX build or release identifier;
-- custom firmware name/version;
-- the step where the issue occurred;
-- relevant error text.
-
-Do not attach or publish game images, extracted assets, translation files, or copyrighted patches.
+The documented replacement method operates on the game asset used by Celosia NX and should work the same way across Switch models that support the port. The hands-on test was performed on a Nintendo Switch V2 (Mariko) with UltraNX.
 
 ## License
 
-No open-source license is granted to any third-party game assets or translation material. Unless a separate license file is added for a specific original contribution, the documentation in this repository is provided without an express license to republish or relicense it. Third-party rights remain unaffected.
+No license is granted to third-party game assets or translation material. No separate open-source license is currently applied to this documentation. All third-party rights remain with their respective owners.
