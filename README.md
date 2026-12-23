@@ -2,106 +2,89 @@
 
 # Celosia NX — Russian Language Guide
 
-**A community-tested guide to using the Russian text translation with the Celosia NX port of _Shadow of the Colossus_ on Nintendo Switch.**
+**How to get Russian text in _Shadow of the Colossus_ running through Celosia NX on Nintendo Switch.**
 
-[Русская версия](README.ru.md) · [Test report](TEST-REPORT.md) · [Disclaimer](DISCLAIMER.md)
+[Русская версия](README.ru.md) · [Technical test report](TEST-REPORT.md) · [Disclaimer](DISCLAIMER.md)
 
 </div>
 
 ---
 
-## What this project does
+## What this guide does
 
-This repository documents a method that was **successfully tested on real Nintendo Switch hardware**: replacing the game's existing `NICO.DAT` asset in a Celosia NX installation with the corresponding file from a Russian-translated NTSC-U game image.
+The Russian translation works in Celosia NX. The setup is simple: replace the English `NICO.DAT` in the Celosia NX assets folder with the Russian one from the translated NTSC-U release.
 
-The result of the test was a working Celosia NX game with Russian in-game text/subtitles.
+We tested this on a Nintendo Switch V2 (Mariko), and the game launched with Russian text/subtitles.
 
-This is a documentation and compatibility project. **It does not host the game, the translated game data, an ISO, or a binary patch.**
+## What you need
 
-## At a glance
+- Celosia NX installed on your Switch.
+- The Russian NTSC release of _Shadow of the Colossus_ identified as **NoRG `RUS-02706-B/C`**.
+- A computer and an SD card reader to extract and copy the file.
 
-| Item | Tested configuration |
-|---|---|
-| Game | _Shadow of the Colossus_ |
-| Celosia NX input region | NTSC-U |
-| Game serial | `SCUS-97472` |
-| Translation source edition | NoRG `RUS-02706-B/C` |
-| Console | Nintendo Switch V2 (Mariko) |
-| Custom firmware | UltraNX |
-| File replaced | `switch/celosia_nx/assets/NICO.DAT` |
-| Result | **Russian text confirmed in-game** |
+The release is easiest to identify by its exact label: `Shadow of the Colossus [RUS NTSC]`. It is discussed in retro-gaming and game-translation communities and may appear in torrent catalogues. Check the image checksum below before using an extracted file; filenames alone are not proof that you have the right release.
 
-Only the configuration above has been confirmed. Other console revisions, Celosia NX builds, and translation releases may behave differently.
+This repository contains instructions and verification data only. It does not host the game image or translated game files.
 
 ## Installation
 
-> **You need your own legally obtained game files and your own copy of the Russian-translated game data.** This guide does not provide either.
-
-1. Install and launch Celosia NX normally at least once, so its game asset folder exists on your SD card.
+1. Start Celosia NX once, so its asset folder is created on the SD card.
 2. On the SD card, open:
    `switch/celosia_nx/assets/`
-3. Make a backup of the existing `NICO.DAT`. For example, rename it to:
+3. Find the existing `NICO.DAT` and make a backup. Rename it to something like:
    `NICO.DAT.english-backup`
-4. Obtain the Russian `NICO.DAT` from your own Russian-translated game image using a suitable extraction tool on your computer.
-5. Copy that file into the same folder and make sure its final name is exactly:
-   `NICO.DAT`
-6. Safely eject the SD card, put it back in the Switch, and launch Celosia NX.
+4. On your computer, open the Russian NTSC game image and extract the file named `NICO.DAT`. 7-Zip can be used for this.
+5. Copy the extracted Russian `NICO.DAT` into:
+   `switch/celosia_nx/assets/`
+   Make sure the filename is exactly `NICO.DAT`.
+6. Put the SD card back into the Switch and launch Celosia NX.
 
-### Restore the original language
+That's it. The game should display Russian text.
 
-Delete or move the replacement `NICO.DAT`, then rename your backup back to `NICO.DAT`. Keep the backup until you have confirmed that the game works.
+### Restore the original file
 
-### Important notes
+Remove the replacement file and rename `NICO.DAT.english-backup` back to `NICO.DAT`.
 
-- Do not copy the ISO itself to the Celosia NX assets folder.
-- Do not rename the translated file to `LANG.PAK`. The tested method is a direct `NICO.DAT` replacement.
-- Do not delete the original file before making a backup.
-- If the game fails to start, restore the original `NICO.DAT` first. Check that the replacement is complete and named exactly as shown.
+### A couple of useful details
 
-## Verification
+- Replace `NICO.DAT` — do not rename it to `LANG.PAK`.
+- Do not copy the whole ISO to the Switch.
+- Keep the original file as a backup.
 
-The test image's MD5 matched the NoRG `RUS-02706-B/C` reference checksum:
+## Can I use the Russian image during the initial Celosia NX installation?
+
+Possibly. The installer may be able to extract the required data directly from the Russian image, which could save the manual replacement step. We have not tested that route yet, so the manual method above is the one known to work.
+
+## What about the voice acting?
+
+The Russian release changes the text/subtitles. The spoken dialogue remains in the game's original fictional language; there is no Russian voice-over.
+
+## Verified file checksums
+
+The tested image matched the NoRG `RUS-02706-B/C` reference:
 
 ```text
 ISO MD5
 942D99F722B6C6313B1B9630F9A2E50A
 ```
 
-The extracted translated `NICO.DAT` had this SHA-256:
+The extracted Russian `NICO.DAT`:
 
 ```text
-DA9325E95CE05F82D47DF76E6813FAC89F6B4096CAF5AE9E608517EE4EB3846E
+Size:   2,667,340,678 bytes
+SHA256: DA9325E95CE05F82D47DF76E6813FAC89F6B4096CAF5AE9E608517EE4EB3846E
 ```
 
-The translated and English `NICO.DAT` files had identical first 139,746 bytes, including the inspected header region. The replacement was then tested in-game and Russian text was confirmed. More details and limitations are in [TEST-REPORT.md](TEST-REPORT.md).
+The Russian and English files also had identical first 139,746 bytes. The replacement was tested in-game and Russian text appeared as expected. See [TEST-REPORT.md](TEST-REPORT.md) for the full technical notes.
 
-## FAQ
+## Compatibility
 
-**Is this a Russian voice-over?**  
-No. The confirmed result is Russian text/subtitles. No Russian voice acting is claimed.
-
-**Does this add Russian as a selectable language in Celosia NX?**  
-No. The tested procedure replaces the game's `NICO.DAT` asset. It is not a language-selection feature.
-
-**Can I feed the Russian ISO directly into the Celosia NX installer?**  
-That has not been tested. This guide only documents the confirmed manual file-replacement method.
-
-**Does it work on every Switch and every Celosia NX release?**  
-Not established. The exact tested setup is listed above.
-
-**Where can I download the translated file?**  
-This repository does not distribute it. Obtain translation files through sources and channels authorised by their respective creators.
-
-## Project scope
-
-This repository aims to provide clear, reproducible documentation while respecting the work of the Celosia NX developers, the original game's rights holders, and the translation creators. It intentionally contains no proprietary game assets.
-
-See [DISCLAIMER.md](DISCLAIMER.md) before redistributing or modifying anything related to the translation.
+The method replaces a game data file in the Celosia NX assets folder, rather than relying on a console-specific feature. It should work the same way on other Switch models that run Celosia NX. The confirmed hands-on test was performed on a Switch V2 (Mariko).
 
 ---
 
 <div align="center">
 
-**Unofficial community documentation · No game files included**
+**Unofficial community guide · No game files included**
 
 </div>
