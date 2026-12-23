@@ -6,7 +6,7 @@
 
 The English `NICO.DAT` in the Celosia NX assets folder was replaced with the Russian file extracted from the NoRG `RUS-02706-B/C` NTSC release. Celosia NX launched and Russian text appeared in-game.
 
-## Test setup
+## Test configuration
 
 | Item | Value |
 |---|---|
@@ -47,29 +47,29 @@ DA9325E95CE05F82D47DF76E6813FAC89F6B4096CAF5AE9E608517EE4EB3846E
 
 ### Header comparison
 
-The first **139,746 bytes** of the English and Russian files were identical byte-for-byte. This confirms that the inspected header/table region has the same byte layout in both files.
+The first **139,746 bytes** of the English and Russian files were identical byte-for-byte. The inspected header/table region therefore has the same byte layout in both files.
 
 ## Extraction note
 
 Windows did not mount the ISO through its normal mount action. 7-Zip listed the ISO contents and extracted `NICO.DAT`. It displayed a `Headers Error` during extraction, but the resulting file had the expected size, its hash was recorded, and the file worked after being copied to the Switch.
 
-For anyone reproducing the process, checking the extracted file's SHA-256 is a useful way to confirm that the file matches the tested one.
+For reproducing the process, checking the extracted file's SHA-256 is a useful way to confirm that the file matches the tested one.
 
-## Compatibility notes
+## Compatibility
 
-The replacement is made in Celosia NX's game asset folder. It does not depend on a Mariko-specific feature, so the same procedure should apply to other Switch models that support Celosia NX.
+The replacement is made in the Celosia NX game assets folder and does not rely on a Mariko-specific feature. The same procedure is expected to apply to other Switch models that support Celosia NX.
 
-The hands-on test recorded in this report was performed on a Switch V2 (Mariko) with UltraNX.
+The hands-on test documented here used a Switch V2 (Mariko) with UltraNX.
 
 ## Initial installer route
 
-It may also be possible to select the Russian NTSC image during the initial Celosia NX installation and let the installer extract the game data itself. This is a reasonable route to try, but it has not been tested yet. The manual `NICO.DAT` replacement is the method confirmed here.
+The Russian NTSC image may also be usable during the initial Celosia NX installation, allowing the installer to extract the game data directly. This could eliminate the manual replacement step. The route has not yet been tested; the manual `NICO.DAT` replacement is the confirmed method.
 
 ## Language details
 
-The Russian release provides Russian text/subtitles. The game's spoken dialogue remains in its original fictional language; this is not a Russian voice-over.
+The Russian release provides Russian text/subtitles. The game's spoken dialogue remains in its original fictional language; Russian voice acting is not included.
 
-## Confirmed checklist
+## Verified checklist
 
 - [x] ISO MD5 matches the recorded NoRG reference.
 - [x] Russian `NICO.DAT` extracted and its size/SHA-256 recorded.
@@ -80,4 +80,4 @@ The Russian release provides Russian text/subtitles. The game's spoken dialogue 
 
 ---
 
-*This report records the tested result and checksums. No ISO or game assets are included in this repository.*
+*Technical observations and checksums only. No ISO or game assets are included.*
