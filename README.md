@@ -2,7 +2,7 @@
 
 # Celosia NX — Russian Language Guide
 
-**How to get Russian text in _Shadow of the Colossus_ running through Celosia NX on Nintendo Switch.**
+**A practical guide to running _Shadow of the Colossus_ with Russian text through Celosia NX on Nintendo Switch.**
 
 [Русская версия](README.ru.md) · [Technical test report](TEST-REPORT.md) · [Disclaimer](DISCLAIMER.md)
 
@@ -10,56 +10,56 @@
 
 ---
 
-## What this guide does
+## Overview
 
-The Russian translation works in Celosia NX. The setup is simple: replace the English `NICO.DAT` in the Celosia NX assets folder with the Russian one from the translated NTSC-U release.
+Russian text works in Celosia NX by replacing the English `NICO.DAT` in the Celosia NX assets folder with the corresponding file from the Russian NTSC-U release.
 
-We tested this on a Nintendo Switch V2 (Mariko), and the game launched with Russian text/subtitles.
+The procedure has been successfully tested on Nintendo Switch V2 (Mariko): Celosia NX launched and displayed Russian text/subtitles.
 
-## What you need
+## Requirements
 
-- Celosia NX installed on your Switch.
-- The Russian NTSC release of _Shadow of the Colossus_ identified as **NoRG `RUS-02706-B/C`**.
-- A computer and an SD card reader to extract and copy the file.
+- Celosia NX installed on the Switch.
+- The Russian NTSC release of _Shadow of the Colossus_, identified as **NoRG `RUS-02706-B/C`**.
+- A computer and an SD card reader.
 
-The release is easiest to identify by its exact label: `Shadow of the Colossus [RUS NTSC]`. It is discussed in retro-gaming and game-translation communities and may appear in torrent catalogues. Check the image checksum below before using an extracted file; filenames alone are not proof that you have the right release.
+The release is commonly labelled `Shadow of the Colossus [RUS NTSC]`. The exact title can be used to identify it in retro-gaming and game-translation communities, including torrent catalogues. Check the image checksum below to verify the correct release; filenames alone are not sufficient.
 
-This repository contains instructions and verification data only. It does not host the game image or translated game files.
+This repository contains documentation and verification data only. The game image and translated game files are not hosted here.
 
 ## Installation
 
-1. Start Celosia NX once, so its asset folder is created on the SD card.
-2. On the SD card, open:
+1. Launch Celosia NX once to create its assets folder on the SD card.
+2. Open this folder on the SD card:
    `switch/celosia_nx/assets/`
-3. Find the existing `NICO.DAT` and make a backup. Rename it to something like:
+3. Find the existing `NICO.DAT` and create a backup. For example, rename it to:
    `NICO.DAT.english-backup`
-4. On your computer, open the Russian NTSC game image and extract the file named `NICO.DAT`. 7-Zip can be used for this.
+4. On a computer, open the Russian NTSC game image and extract the file named `NICO.DAT`. 7-Zip can be used for extraction.
 5. Copy the extracted Russian `NICO.DAT` into:
    `switch/celosia_nx/assets/`
-   Make sure the filename is exactly `NICO.DAT`.
-6. Put the SD card back into the Switch and launch Celosia NX.
+   The filename must be exactly `NICO.DAT`.
+6. Return the SD card to the Switch and launch Celosia NX.
 
-That's it. The game should display Russian text.
+The game should now display Russian text.
 
-### Restore the original file
+### Restoring the original file
 
 Remove the replacement file and rename `NICO.DAT.english-backup` back to `NICO.DAT`.
 
-### A couple of useful details
+### Notes
 
-- Replace `NICO.DAT` — do not rename it to `LANG.PAK`.
-- Do not copy the whole ISO to the Switch.
+- Replace `NICO.DAT`; do not rename it to `LANG.PAK`.
+- Do not copy the entire ISO to the Switch.
 - Keep the original file as a backup.
 
-## Can I use the Russian image during the initial Celosia NX installation?
+## Using the Russian image during the initial Celosia NX installation
 
-Possibly. The installer may be able to extract the required data directly from the Russian image, which could save the manual replacement step. We have not tested that route yet, so the manual method above is the one known to work.
+The installer may be able to extract the required data directly from the Russian image, potentially eliminating the manual replacement step. This route has not yet been tested. The manual `NICO.DAT` replacement described above is the confirmed method.
 
-## What about the voice acting?
+## Voice acting
 
-The Russian release changes the text/subtitles. The spoken dialogue remains in the game's original fictional language; there is no Russian voice-over.
+The Russian release provides translated text/subtitles. Spoken dialogue remains in the game's original fictional language; Russian voice acting is not included.
 
-## Verified file checksums
+## Verified checksums
 
 The tested image matched the NoRG `RUS-02706-B/C` reference:
 
@@ -68,23 +68,23 @@ ISO MD5
 942D99F722B6C6313B1B9630F9A2E50A
 ```
 
-The extracted Russian `NICO.DAT`:
+Extracted Russian `NICO.DAT`:
 
 ```text
 Size:   2,667,340,678 bytes
 SHA256: DA9325E95CE05F82D47DF76E6813FAC89F6B4096CAF5AE9E608517EE4EB3846E
 ```
 
-The Russian and English files also had identical first 139,746 bytes. The replacement was tested in-game and Russian text appeared as expected. See [TEST-REPORT.md](TEST-REPORT.md) for the full technical notes.
+The first 139,746 bytes of the Russian and English files are identical. The replacement was tested in-game, where Russian text appeared as expected. See [TEST-REPORT.md](TEST-REPORT.md) for technical details.
 
 ## Compatibility
 
-The method replaces a game data file in the Celosia NX assets folder, rather than relying on a console-specific feature. It should work the same way on other Switch models that run Celosia NX. The confirmed hands-on test was performed on a Switch V2 (Mariko).
+The procedure replaces a game data file in the Celosia NX assets folder and does not rely on a Mariko-specific feature. It is expected to work on other Switch models that support Celosia NX. The documented hands-on test was performed on Switch V2 (Mariko).
 
 ---
 
 <div align="center">
 
-**Unofficial community guide · No game files included**
+**Unofficial community documentation · No game files included**
 
 </div>
